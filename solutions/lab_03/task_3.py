@@ -48,8 +48,8 @@ submissions = [
     ("anna", "lab_01", 4),
 ]
 
-students = {name for name, lab, score in submissions}
-labs = {lab for name, lab, score in submissions}
+students = {name for name, _, _ in submissions}
+labs = {lab for _, lab, _ in submissions}
 
 by_student = {}
 for name, lab, score in submissions:
