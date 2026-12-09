@@ -1,7 +1,5 @@
 """Лабораторная работа №4, задание 5. Расширяемый журнал учебного курса."""
 
-from __future__ import annotations
-
 from abc import ABC, abstractmethod
 from datetime import datetime
 

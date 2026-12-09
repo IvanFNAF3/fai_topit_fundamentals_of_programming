@@ -1,7 +1,5 @@
 """Лабораторная работа №4, задание 2. Собственный итератор StepRange."""
 
-from __future__ import annotations
-
 import time
 
 
