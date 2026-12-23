@@ -1,0 +1,48 @@
+{
+  "students": [
+    {
+      "student_id": "s001",
+      "full_name": "Anna Smirnova",
+      "group_id": "P3141",
+      "register_time": "2026-12-23",
+      "is_active": false
+    },
+    {
+      "student_id": "s002",
+      "full_name": "Anna Strelzova",
+      "group_id": "K3121",
+      "register_time": "2026-12-23",
+      "is_active": true
+    },
+    {
+      "student_id": "s003",
+      "full_name": "Baishmetov Timur",
+      "group_id": "K3121",
+      "register_time": "2026-12-23",
+      "is_active": true
+    }
+  ],
+  "labs": [
+    {
+      "lab_id": "lab_01",
+      "lab_name": "Базовые типы",
+      "description": "",
+      "max_result": 100,
+      "deadline": "2026-12-31",
+      "tags": [
+        "python"
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "student_id": "s001",
+      "lab_id": "lab_01",
+      "submission_index": 1,
+      "result": 67.7,
+      "submission_date": "2026-12-23T11:46:00.094051",
+      "comment": "FFF",
+      "status": "accepted"
+    }
+  ]
+}

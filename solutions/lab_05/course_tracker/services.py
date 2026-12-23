@@ -48,15 +48,11 @@ class CourseService:
         self._manual_snapshot: dict | None = None
         self._tx_depth: int = 0
 
-    # ---- внутреннее ----
-
     def _snapshot_state(self) -> dict:
         return copy.deepcopy(self.course.to_dict())
 
     def _restore_state(self, snapshot: dict) -> None:
         self.course.load_from_dict(snapshot)
-
-    # ---- мутирующие команды ----
 
     @transactional
     def register_student(self, student_id: str, full_name: str, group_id: str) -> Student:
@@ -132,16 +128,12 @@ class CourseService:
                 errors.append(f"строка {i + 1}: {e}")
         return accepted, rejected, errors
 
-    # ---- undo ----
-
     def undo(self) -> bool:
         if not self._undo_stack:
             return False
         snapshot = self._undo_stack.pop()
         self._restore_state(snapshot)
         return True
-
-    # ---- ручные снимки ----
 
     def snapshot_create(self) -> None:
         self._manual_snapshot = self._snapshot_state()
@@ -151,8 +143,6 @@ class CourseService:
             return False
         self._restore_state(self._manual_snapshot)
         return True
-
-    # ---- read-only ----
 
     def get_list_students(self, filter: str = "", sort: str = "full_name") -> list[Student]:
         return self.course.get_list_students(filter, sort)

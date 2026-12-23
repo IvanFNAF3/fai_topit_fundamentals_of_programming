@@ -210,8 +210,6 @@ class Course:
         self.lab_list: dict[str, Lab] = {}
         self.submission_dict: dict[tuple[str, str], list[Submission]] = {}
 
-    # ---------- Итераторы и генераторы ----------
-
     def __iter__(self) -> StudentIterator:
         return StudentIterator(self)
 
@@ -243,9 +241,7 @@ class Course:
         for sub in all_subs:
             yield sub
 
-    # ---------- Поиск ----------
-
-    def find_student(self, student_id: str) -> Student | None:
+    def find_student(self, student_id: str) -> Student|None:
         return self.student_list.get(student_id)
 
     def find_lab(self, lab_id: str) -> Lab | None:
@@ -261,8 +257,6 @@ class Course:
         if subs is None or index > len(subs):
             return None
         return subs[index - 1]
-
-    # ---------- Регистрация ----------
 
     def register_student(self, student_id: str, full_name: str, group_id: str) -> Student:
         student = Student(student_id, full_name, group_id)
@@ -342,8 +336,6 @@ class Course:
         student.is_active = active
         return student
 
-    # ---------- Запросы ----------
-
     def get_list_students(self, filter: str = "", sort: str = "full_name") -> list[Student]:
         result = list(self.student_list.values())
         if filter:
@@ -395,8 +387,6 @@ class Course:
 
     def get_student_submission_history(self, student_id: str) -> list[Submission]:
         return list(self.iter_student_submissions(student_id))
-
-    # ---------- Отчёты (генераторы строк) ----------
 
     def student_report_lines(self, student_id: str) -> Iterator[str]:
         student = self.find_student(student_id)
@@ -530,8 +520,6 @@ class Course:
             scores.append((student, total / len(best_by_lab)))
         scores.sort(key=lambda x: -x[1])
         return scores[:n]
-
-    # ---------- Сериализация ----------
 
     def to_dict(self) -> dict:
         return {

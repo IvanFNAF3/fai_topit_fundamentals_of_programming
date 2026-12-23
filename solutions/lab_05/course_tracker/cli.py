@@ -18,8 +18,6 @@ class CLI:
     def __init__(self, service: CourseService) -> None:
         self.service = service
 
-    # ---- основной цикл ----
-
     def run(self) -> None:
         print("CourseTracker 1.0")
         print("Введите help для просмотра команд.")
@@ -88,8 +86,6 @@ class CLI:
             "memory": self._cmd_memory,
             "verify": self._cmd_verify,
         }
-
-    # ---- обработчики команд ----
 
     def _cmd_help(self, args: list[str]) -> None:
         print(help_command)

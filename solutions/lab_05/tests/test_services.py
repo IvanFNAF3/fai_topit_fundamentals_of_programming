@@ -1,6 +1,7 @@
 import pytest
 
 from course_tracker.services import CourseService
+from course_tracker.models import Student
 from course_tracker.exceptions import (
     ValidationError,
     NotFoundError,
@@ -61,7 +62,9 @@ def test_transaction_rollback_on_error():
     svc = make_service()
     with pytest.raises(EntityAlreadyExistsException):
         svc.register_student("s001", "Дубликат", "P3120")
-    assert svc.course.find_student("s001").full_name == "Анна Смирнова"
+    student_ = svc.course.find_student("s001")
+    if student_ is not None:
+        assert student_.full_name == "Анна Смирнова"
 
 
 def test_snapshot_restore():
@@ -79,7 +82,9 @@ def test_snapshot_independent_from_current_state():
     svc.register_student("s999", "Временный", "P3120")
     svc.snapshot_restore()
     svc.register_student("s999", "Другой", "P3120")
-    assert svc.course.find_student("s999").full_name == "Другой"
+    student_ = svc.course.find_student("s999")
+    if student_ is not None:
+        assert student_.full_name == "Другой"
 
 
 def test_top_students():

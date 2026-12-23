@@ -49,8 +49,6 @@ def load_state(course: Course, path: Path) -> bool:
     return True
 
 
-# ---------- CSV импорт ----------
-
 def read_students_csv(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8", newline="") as f:
         return [dict(row) for row in csv.DictReader(f)]
@@ -59,9 +57,6 @@ def read_students_csv(path: Path) -> list[dict]:
 def read_submissions_csv(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8", newline="") as f:
         return [dict(row) for row in csv.DictReader(f)]
-
-
-# ---------- Экспорт отчёта ----------
 
 def export_report_json(path: Path, report: dict) -> None:
     atomic_write_text(path, json.dumps(report, ensure_ascii=False, indent=2))
